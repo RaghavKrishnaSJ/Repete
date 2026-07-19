@@ -324,15 +324,7 @@ struct ClipboardHistoryView: View {
             }
             selfDestructRedrawTrigger.toggle()
         }
-        .sheet(isPresented: Binding(
-            get: { !hasCompletedOnboarding },
-            set: { hasCompletedOnboarding = !$0 }
-        )) {
-            OnboardingView(isPresented: Binding(
-                get: { !hasCompletedOnboarding },
-                set: { hasCompletedOnboarding = !$0 }
-            ))
-        }
+
         .alert("Authentication Failed", isPresented: $showAuthErrorAlert, actions: {
             Button("OK", role: .cancel) {}
         }, message: {

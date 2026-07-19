@@ -22,27 +22,63 @@ struct OnboardingView: View {
     private let clientID = "707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v.apps.googleusercontent.com"
     private let reversedClientID = "com.googleusercontent.apps.707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v"
     
-    private var mnemonicPhrase: String {
-        return EncryptionKeyManager.shared.getMnemonic() ?? "Error generating phrase"
-    }
+    @State private var mnemonicPhrase: String = "Generating..."
     
     var body: some View {
-        VStack(spacing: 20) {
-            // Header Section
-            onboardingHeaderView
+        ZStack {
+            // Background Image and Gradient
+            Image("OpeningPage")
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .overlay(
+                    LinearGradient(
+                        colors: [Color.black.opacity(0.8), Color.black.opacity(0.3)],
+                        startPoint: .bottom,
+                        endPoint: .top
+                    )
+                )
+                .ignoresSafeArea()
             
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    featureSectionView
-                    syncConfigurationView
+            // Glass Panel
+            VStack(spacing: 0) {
+                onboardingHeaderView
+                    .padding(.top, 40)
+                    .padding(.bottom, 32)
+                
+                VStack(spacing: 24) {
+                    featureRow(icon: "clipboard", title: "Clipboard Monitoring", description: "Securely detects passwords, links and notes locally.")
+                    featureRow(icon: "lock.shield", title: "Zero Telemetry", description: "Everything stays on your Mac.")
+                    featureRow(icon: "icloud", title: "End-to-End Encryption", description: "Only you can access your clipboard history.")
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, 48)
+                
+                // Divider
+                Spacer().frame(height: 32)
+                
+                syncConfigurationView
+                    .padding(.horizontal, 48)
+                
+                Spacer().frame(height: 40)
+                
+                actionControlsView
+                    .padding(.horizontal, 48)
+                    .padding(.bottom, 40)
             }
-            
-            // Action Controls
-            actionControlsView
+            .frame(width: 640)
+            .background(
+                Color(red: 18/255, green: 18/255, blue: 18/255)
+                    .opacity(0.58)
+                    .background(.ultraThinMaterial)
+            )
+            .cornerRadius(24)
+            .overlay(
+                RoundedRectangle(cornerRadius: 24)
+                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(0.3), radius: 30, x: 0, y: 15)
         }
-        .frame(minWidth: 400, maxWidth: 500, minHeight: 550, maxHeight: 700)
+        .frame(minWidth: 800, maxWidth: .infinity, minHeight: 750, maxHeight: .infinity)
+        .preferredColorScheme(.dark)
         .sheet(isPresented: $showPrivacySheet) {
             PrivacyPolicyView(isPresented: $showPrivacySheet)
         }
@@ -82,6 +118,15 @@ struct OnboardingView: View {
             })
         }
         #endif
+        .onAppear {
+            EncryptionKeyManager.shared.initializeKeyForOnboarding { _ in
+                if let phrase = EncryptionKeyManager.shared.getMnemonic() {
+                    self.mnemonicPhrase = phrase
+                } else {
+                    self.mnemonicPhrase = "Error generating phrase"
+                }
+            }
+        }
     }
     
     // MARK: - Sub-Views to assist Swift compiler type-checking
@@ -90,224 +135,136 @@ struct OnboardingView: View {
         VStack(spacing: 8) {
             Image(systemName: "clipboard.fill")
                 .font(.system(size: 48))
-                .foregroundColor(.blue)
-                .padding(.top, 24)
+                .foregroundColor(Color(red: 0.04, green: 0.52, blue: 1.0))
+                .padding(.bottom, 8)
             
             Text("Welcome to Répète")
-                .font(.title)
-                .bold()
+                .font(.system(size: 44, weight: .bold, design: .default))
+                .foregroundColor(.white)
             
             Text("Your Smart & Secure Clipboard Companion")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+                .font(.system(size: 21, weight: .medium))
+                .foregroundColor(Color.white.opacity(0.7))
         }
     }
     
-    private var featureSectionView: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            // Feature 1
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "eye.trianglebadge.exclamationmark")
-                    .font(.title2)
-                    .foregroundColor(.orange)
-                    .frame(width: 30)
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Clipboard Monitoring")
-                        .font(.headline)
-                    Text("We monitor your clipboard changes locally to automatically identify and secure passwords, links, notes, and records.")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                }
+    private func featureRow(icon: String, title: String, description: String) -> some View {
+        HStack(alignment: .top, spacing: 16) {
+            ZStack {
+                Circle()
+                    .fill(Color.white.opacity(0.1))
+                    .frame(width: 40, height: 40)
+                Image(systemName: icon)
+                    .font(.system(size: 18))
+                    .foregroundColor(.white)
             }
             
-            // Feature 2
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "lock.shield.fill")
-                    .font(.title2)
-                    .foregroundColor(.blue)
-                    .frame(width: 30)
-                
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Zero-Telemetry Processing")
-                        .font(.headline)
-                    Text("All classification and basic encryption happen 100% on your device. We never harvest, profile, or sell your clipboard contents.")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundColor(.white)
+                Text(description)
+                    .font(.system(size: 15, weight: .regular))
+                    .foregroundColor(Color.white.opacity(0.65))
             }
+            Spacer()
         }
     }
     
     private var syncConfigurationView: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "icloud.and.arrow.up.fill")
-                    .font(.title2)
-                    .foregroundColor(.purple)
-                    .frame(width: 30)
-                
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Choose Sync Engine")
-                        .font(.headline)
-                    Text("Select how you want to keep your clipboard history in sync across your devices.")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
+                    Text("Sync Across Devices")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(.white)
+                    Text("Keep clipboard history encrypted and synchronized across your devices.")
+                        .font(.system(size: 13, weight: .regular))
+                        .foregroundColor(Color.white.opacity(0.65))
                 }
+                Spacer()
+                Toggle("", isOn: $enableCloudSync.animation(.spring()))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
             }
             
-            Toggle("Enable Cloud Sync", isOn: $enableCloudSync)
-                .padding(.leading, 42)
-                .padding(.top, 4)
-            
             if enableCloudSync {
-                Picker("Sync Engine", selection: $syncEngine) {
-                    Text("Shared Folder (Dropbox, etc.)").tag("Folder")
-                    Text("Google Drive").tag("GoogleDrive")
-                }
-                .pickerStyle(.segmented)
-                .padding(.leading, 42)
-                .padding(.top, 4)
-                
-                if syncEngine == "Folder" {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Selected Sync Directory:")
-                            .font(.caption)
-                            .bold()
-                        
-                        Text(syncFolderPath.isEmpty ? "No Folder Selected" : syncFolderPath)
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .padding(6)
-                            .background(Color.secondary.opacity(0.1))
-                            .cornerRadius(4)
-                        
-                        Button("Choose Sync Folder...") {
-                            #if os(macOS)
-                            FolderPickerHelper.selectFolder { url in
-                                if let url = url {
-                                    SyncManager.shared.saveBookmark(for: url)
-                                    syncFolderPath = url.path
-                                }
-                            }
-                            #else
-                            showIOSDocumentPicker = true
-                            #endif
-                        }
-                        .buttonStyle(.bordered)
+                VStack(spacing: 12) {
+                    Picker("Sync Engine", selection: $syncEngine) {
+                        Text("Google Drive").tag("GoogleDrive")
+                        Text("Shared Folder").tag("Folder")
                     }
-                    .padding(.leading, 42)
-                    .padding(.top, 4)
-                } else {
-                    Text("Uses Google Drive. Excellent if you want cross-platform sync. Requires you to sign in to your Google Account.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .padding(.leading, 42)
-                        .padding(.top, 2)
-                }
-                
-                // Mnemonic Display
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Your 24-Word Recovery Key (E2EE)")
-                        .font(.subheadline)
-                        .bold()
+                    .pickerStyle(.segmented)
                     
-                    Text("Write this down! You will need this passphrase to sync and decrypt your data on another device.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                    
-                    // SECURITY HARDENING: Anti-Phishing Warning (Mitigates Cases 21-30, 39, 40)
-                    VStack(alignment: .leading, spacing: 4) {
+                    if syncEngine == "Folder" {
                         HStack {
-                            Image(systemName: "exclamationmark.triangle.fill")
-                                .foregroundColor(.red)
-                            Text("CRITICAL SECURITY WARNING")
-                                .font(.caption).bold()
-                                .foregroundColor(.red)
-                        }
-                        Text("Never share this phrase. Répète developers, Apple, or Google will NEVER ask for it. Anyone who has this phrase has total access to your clipboard vault. Do not store it digitally.")
-                            .font(.caption2)
-                            .foregroundColor(.red)
-                    }
-                    .padding(8)
-                    .background(Color.red.opacity(0.1))
-                    .cornerRadius(6)
-                    
-                    Text(mnemonicPhrase)
-                        .font(.system(.body, design: .monospaced))
-                        .padding(10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color.secondary.opacity(0.1))
-                        .cornerRadius(6)
-                        .textSelection(.enabled)
-                    
-                    // Option to restore from existing passphrase
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Already have a Recovery Key?")
-                            .font(.caption)
-                            .bold()
-                        
-                        HStack {
-                            TextField("Enter 24-word key", text: $importMnemonicText)
-                                .textFieldStyle(.roundedBorder)
-                            
-                            Button("Restore") {
-                                let cleanedMnemonic = importMnemonicText.trimmingCharacters(in: .whitespacesAndNewlines)
-                                if EncryptionKeyManager.shared.importKey(from: cleanedMnemonic) {
-                                    showImportSuccessAlert = true
-                                } else {
-                                    showImportErrorAlert = true
+                            Text(syncFolderPath.isEmpty ? "No Folder Selected" : syncFolderPath)
+                                .font(.caption)
+                                .foregroundColor(Color.white.opacity(0.65))
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                            Spacer()
+                            Button("Choose...") {
+                                #if os(macOS)
+                                FolderPickerHelper.selectFolder { url in
+                                    if let url = url {
+                                        SyncManager.shared.saveBookmark(for: url)
+                                        syncFolderPath = url.path
+                                    }
                                 }
+                                #else
+                                showIOSDocumentPicker = true
+                                #endif
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
                         }
                     }
-                    .padding(.top, 8)
                 }
-                .padding(.leading, 42)
-                .padding(.top, 12)
+                .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
     }
     
     private var actionControlsView: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 16) {
             Button(action: {
                 showPrivacySheet = true
             }) {
-                Text("Read our Privacy Policy & Security Guarantee")
-                    .font(.caption)
-                    .foregroundColor(.blue)
-                    .underline()
+                Text("Privacy Policy")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundColor(Color(red: 0.04, green: 0.52, blue: 1.0))
             }
             .buttonStyle(.plain)
-                
-            HStack(spacing: 12) {
+            
+            HStack(spacing: 16) {
                 Button(action: { exit(0) }) {
-                    Text("Reject & Exit")
-                        .bold()
+                    Text("Later")
+                        .font(.system(size: 15, weight: .medium))
+                        .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.red.opacity(0.1))
-                        .foregroundColor(.red)
-                        .cornerRadius(10)
+                        .frame(height: 44)
+                        .background(Color.clear)
+                        .cornerRadius(12)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(Color.white.opacity(0.2), lineWidth: 1)
+                        )
                 }
                 .buttonStyle(.plain)
                 
                 Button(action: { handleAcceptance() }) {
-                    Text("Accept & Continue")
-                        .bold()
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.blue)
+                    Text("Continue")
+                        .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(.white)
-                        .cornerRadius(10)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .background(Color(red: 0.04, green: 0.52, blue: 1.0))
+                        .cornerRadius(12)
                 }
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal)
-        .padding(.bottom, 24)
     }
     
     // MARK: - Onboarding Accept Trigger
@@ -331,7 +288,7 @@ struct OnboardingView: View {
     // MARK: - Native ASWebAuthenticationSession OAuth Flow
     private func startGoogleOAuthFlow() {
         let scope = "https://www.googleapis.com/auth/drive.appdata"
-        let authURLString = "https://accounts.google.com/o/oauth2/v2/auth?response_type=token&client_id=\(clientID)&redirect_uri=\(reversedClientID):/oauth2redirect&scope=\(scope)"
+        let authURLString = "https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=\(clientID)&redirect_uri=\(reversedClientID):/oauth2redirect&scope=\(scope)"
         
         guard let authURL = URL(string: authURLString) else {
             showGoogleAuthErrorAlert = true
@@ -353,20 +310,38 @@ struct OnboardingView: View {
                     return
                 }
                 
-                // Parse access_token from url fragment
-                if let fragment = callbackURL.fragment {
-                    let parameters = fragment.components(separatedBy: "&")
-                    for parameter in parameters {
-                        let parts = parameter.components(separatedBy: "=")
-                        if parts.count == 2, parts[0] == "access_token" {
-                            let token = parts[1]
-                            UserDefaults.standard.set(token, forKey: "googleDriveAccessToken")
-                            showGoogleAuthSuccessAlert = true
+                // Parse code from url query
+                guard let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false),
+                      let code = components.queryItems?.first(where: { $0.name == "code" })?.value else {
+                    showGoogleAuthErrorAlert = true
+                    return
+                }
+                
+                // Exchange code for token
+                let tokenURL = URL(string: "https://oauth2.googleapis.com/token")!
+                var request = URLRequest(url: tokenURL)
+                request.httpMethod = "POST"
+                request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+                let bodyString = "code=\(code)&client_id=\(self.clientID)&redirect_uri=\(self.reversedClientID):/oauth2redirect&grant_type=authorization_code"
+                request.httpBody = bodyString.data(using: .utf8)
+                
+                URLSession.shared.dataTask(with: request) { data, response, error in
+                    DispatchQueue.main.async {
+                        if error != nil {
+                            self.showGoogleAuthErrorAlert = true
                             return
                         }
+                        guard let data = data,
+                              let json = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
+                              let token = json["access_token"] as? String else {
+                            self.showGoogleAuthErrorAlert = true
+                            return
+                        }
+                        
+                        UserDefaults.standard.set(token, forKey: "googleDriveAccessToken")
+                        self.showGoogleAuthSuccessAlert = true
                     }
-                }
-                showGoogleAuthErrorAlert = true
+                }.resume()
             }
         }
         
@@ -448,7 +423,7 @@ struct PrivacyPolicyView: View {
                     .bold()
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.blue)
+                    .background(Color.gray)
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }

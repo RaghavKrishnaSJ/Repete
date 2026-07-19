@@ -99,6 +99,18 @@ class EncryptionKeyManager {
         }
     }
     
+    // MARK: - Initial Setup
+    
+    /// Initializes the key silently for the onboarding process without prompting for biometrics.
+    func initializeKeyForOnboarding(completion: @escaping (Bool) -> Void) {
+        if activeMasterKey != nil {
+            completion(true)
+            return
+        }
+        ensureMasterKeyExists()
+        loadStandardKey(completion: completion)
+    }
+    
     // MARK: - Mnemonic / Sync Key Support
     
     func getMnemonic() -> String? {

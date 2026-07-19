@@ -394,7 +394,7 @@ struct SettingsView: View {
         let clientID = "707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v.apps.googleusercontent.com"
         let reversedClientID = "com.googleusercontent.apps.707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v"
         let scope = "https://www.googleapis.com/auth/drive.appdata"
-        let authURLString = "https://accounts.google.com/o/oauth2/v2/auth?response_type=token&client_id=\(clientID)&redirect_uri=\(reversedClientID):/oauth2redirect&scope=\(scope)"
+        let authURLString = "https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=\(clientID)&redirect_uri=\(reversedClientID):/oauth2redirect&scope=\(scope)"
         
         guard let authURL = URL(string: authURLString) else { return }
         
@@ -408,18 +408,35 @@ struct SettingsView: View {
                 
                 guard let callbackURL = callbackURL else { return }
                 
-                if let fragment = callbackURL.fragment {
-                    let parameters = fragment.components(separatedBy: "&")
-                    for parameter in parameters {
-                        let parts = parameter.components(separatedBy: "=")
-                        if parts.count == 2, parts[0] == "access_token" {
-                            let token = parts[1]
-                            UserDefaults.standard.set(token, forKey: "googleDriveAccessToken")
-                            googleDriveToken = token
+                // Parse code from url query
+                guard let components = URLComponents(url: callbackURL, resolvingAgainstBaseURL: false),
+                      let code = components.queryItems?.first(where: { $0.name == "code" })?.value else {
+                    return
+                }
+                
+                // Exchange code for token
+                let tokenURL = URL(string: "https://oauth2.googleapis.com/token")!
+                var request = URLRequest(url: tokenURL)
+                request.httpMethod = "POST"
+                request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+                let bodyString = "code=\(code)&client_id=\(clientID)&redirect_uri=\(reversedClientID):/oauth2redirect&grant_type=authorization_code"
+                request.httpBody = bodyString.data(using: .utf8)
+                
+                URLSession.shared.dataTask(with: request) { data, response, error in
+                    DispatchQueue.main.async {
+                        if error != nil {
                             return
                         }
+                        guard let data = data,
+                              let json = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
+                              let token = json["access_token"] as? String else {
+                            return
+                        }
+                        
+                        UserDefaults.standard.set(token, forKey: "googleDriveAccessToken")
+                        self.googleDriveToken = token
                     }
-                }
+                }.resume()
             }
         }
         

@@ -135,15 +135,28 @@ struct ClipboardApp: App {
     #if os(macOS)
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     #endif
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding: Bool = false
 
     var body: some Scene {
         WindowGroup {
-            ClipboardHistoryView()
+            if hasCompletedOnboarding {
+                ClipboardHistoryView()
+                    .onAppear {
+                        #if os(macOS)
+                        NSApp.activate(ignoringOtherApps: true)
+                        #endif
+                    }
+            } else {
+                OnboardingView(isPresented: Binding(
+                    get: { !hasCompletedOnboarding },
+                    set: { hasCompletedOnboarding = !$0 }
+                ))
                 .onAppear {
                     #if os(macOS)
                     NSApp.activate(ignoringOtherApps: true)
                     #endif
                 }
+            }
         }
     }
 }
