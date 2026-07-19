@@ -1,0 +1,206 @@
+COMPREHENSIVE LIST OF FILE FORMATS / EXTENSIONS
+==================================================
+
+--------------------
+AUDIO FORMATS
+--------------------
+.wav      - Waveform Audio File (uncompressed)
+.mp3      - MPEG Audio Layer III
+.aac      - Advanced Audio Coding
+.flac     - Free Lossless Audio Codec
+.alac     - Apple Lossless Audio Codec
+.ogg      - Ogg Vorbis
+.opus     - Opus Audio Format
+.wma      - Windows Media Audio
+.aiff     - Audio Interchange File Format
+.m4a      - MPEG-4 Audio
+.amr      - Adaptive Multi-Rate (mobile voice)
+.mid/.midi- Musical Instrument Digital Interface
+.au       - Sun Audio Format
+.ra/.rm   - RealAudio
+.dsd/.dsf - Direct Stream Digital
+.ape      - Monkey's Audio (lossless)
+.caf      - Core Audio Format (Apple)
+.pcm      - Pulse-Code Modulation (raw)
+
+--------------------
+VIDEO FORMATS
+--------------------
+.mp4      - MPEG-4 Part 14
+.mov      - QuickTime Movie
+.avi      - Audio Video Interleave
+.mkv      - Matroska Video
+.webm     - WebM (open web video)
+.flv      - Flash Video
+.wmv      - Windows Media Video
+.mpeg/.mpg- Moving Picture Experts Group
+.3gp      - 3GPP Multimedia (mobile)
+.m4v      - MPEG-4 Video (Apple)
+.ogv      - Ogg Video
+.ts       - MPEG Transport Stream
+.vob      - DVD Video Object
+.rm/.rmvb - RealMedia (Variable Bitrate)
+.f4v      - Flash MP4 Video
+.mts/.m2ts- AVCHD Video (camcorders)
+
+--------------------
+IMAGE FORMATS
+--------------------
+.jpeg/.jpg- Joint Photographic Experts Group
+.png      - Portable Network Graphics
+.gif      - Graphics Interchange Format
+.bmp      - Bitmap Image File
+.tiff/.tif- Tagged Image File Format
+.webp     - WebP (Google)
+.svg      - Scalable Vector Graphics
+.heic/.heif- High Efficiency Image Format (Apple)
+.raw      - Raw Image Data (camera sensor)
+.cr2/.cr3 - Canon Raw
+.nef      - Nikon Electronic Format
+.arw      - Sony Raw
+.dng      - Digital Negative (Adobe)
+.psd      - Photoshop Document
+.ai       - Adobe Illustrator
+.eps      - Encapsulated PostScript
+.ico      - Icon File
+.indd     - Adobe InDesign
+.xcf      - GIMP Image File
+.jp2      - JPEG 2000
+.avif     - AV1 Image File Format
+
+--------------------
+DOCUMENT / TEXT FORMATS
+--------------------
+.txt      - Plain Text
+.doc/.docx- Microsoft Word
+.pdf      - Portable Document Format
+.rtf      - Rich Text Format
+.odt      - OpenDocument Text
+.tex      - LaTeX Source
+.md       - Markdown
+.pages    - Apple Pages
+.epub     - Electronic Publication (eBook)
+.mobi     - Mobipocket (Kindle eBook)
+.azw/.azw3- Amazon Kindle Format
+.wpd      - WordPerfect Document
+.csv      - Comma-Separated Values
+.tsv      - Tab-Separated Values
+.log      - Log File
+
+--------------------
+SPREADSHEET / PRESENTATION FORMATS
+--------------------
+.xls/.xlsx- Microsoft Excel
+.ods      - OpenDocument Spreadsheet
+.ppt/.pptx- Microsoft PowerPoint
+.odp      - OpenDocument Presentation
+.key      - Apple Keynote
+.numbers  - Apple Numbers
+
+--------------------
+ARCHIVE / COMPRESSION FORMATS
+--------------------
+.zip      - ZIP Archive
+.rar      - RAR Archive
+.7z       - 7-Zip Archive
+.tar      - Tape Archive
+.gz/.gzip - Gzip Compressed
+.bz2      - Bzip2 Compressed
+.xz       - XZ Compressed
+.iso      - Disk Image (Optical Media)
+.dmg      - Apple Disk Image
+.cab      - Windows Cabinet File
+.pkg      - Installer Package (macOS)
+.deb      - Debian Package
+.rpm      - Red Hat Package Manager
+
+--------------------
+CODE / DATA / MARKUP FORMATS
+--------------------
+.json     - JavaScript Object Notation
+.xml      - Extensible Markup Language
+.yaml/.yml- YAML Ain't Markup Language
+.html/.htm- HyperText Markup Language
+.css      - Cascading Style Sheets
+.js       - JavaScript
+.ts       - TypeScript
+.py       - Python Script
+.java     - Java Source File
+.c/.cpp/.h- C / C++ Source & Header
+.cs       - C# Source File
+.php      - PHP Script
+.rb       - Ruby Script
+.go       - Go Source File
+.rs       - Rust Source File
+.swift    - Swift Source File
+.kt       - Kotlin Source File
+.sql      - Structured Query Language
+.sh       - Shell Script
+.bat      - Windows Batch File
+.ipynb    - Jupyter Notebook
+.toml     - Tom's Obvious Minimal Language
+.env      - Environment Variables File
+.proto    - Protocol Buffers Definition
+
+--------------------
+FONT FORMATS
+--------------------
+.ttf      - TrueType Font
+.otf      - OpenType Font
+.woff/.woff2- Web Open Font Format
+.eot      - Embedded OpenType
+
+--------------------
+3D / CAD / DESIGN FORMATS
+--------------------
+.obj      - Wavefront 3D Object
+.fbx      - Filmbox (Autodesk)
+.stl      - Stereolithography (3D printing)
+.dwg      - AutoCAD Drawing
+.dxf      - Drawing Exchange Format
+.blend    - Blender Project File
+.gltf/.glb- GL Transmission Format
+.3ds      - 3D Studio (Autodesk)
+.skp      - SketchUp File
+
+--------------------
+EXECUTABLE / SYSTEM FORMATS
+--------------------
+.exe      - Windows Executable
+.msi      - Windows Installer
+.apk      - Android Package
+.ipa      - iOS App Package
+.app      - macOS Application Bundle
+.dll      - Dynamic Link Library (Windows)
+.so       - Shared Object (Linux)
+.dylib    - Dynamic Library (macOS)
+.bin      - Binary File
+
+--------------------
+DATABASE FORMATS
+--------------------
+.db/.sqlite/.sqlite3 - SQLite Database
+.mdb      - Microsoft Access Database
+.accdb    - Access Database (newer)
+.bak      - Database Backup File
+
+--------------------
+SUBTITLE / CAPTION FORMATS
+--------------------
+.srt      - SubRip Subtitle
+.vtt      - WebVTT (Web Video Text Tracks)
+.ass/.ssa - Advanced SubStation Alpha
+
+--------------------
+EMAIL / CALENDAR FORMATS
+--------------------
+.eml      - Email Message File
+.msg      - Outlook Message File
+.ics      - iCalendar File
+.mbox     - Mailbox File
+
+Note: This list covers the most widely known and commonly used formats
+across categories. There are thousands of niche and legacy formats not
+included here (proprietary industrial, scientific, or scanner-specific
+formats, for example). Let me know if you want a deeper list for any
+one category (e.g., only audio codecs, or only CAD formats).

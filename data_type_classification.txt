@@ -1,0 +1,105 @@
+DATA TYPE CLASSIFICATION REFERENCE
+Category → Known file extensions / formats
+====================================================
+
+IMAGE (RASTER)
+.jpg .jpeg .png .gif .webp .bmp .tif .tiff .ico .heic .heif .avif .jfif
+.pbm .pgm .ppm .pnm .tga .dds .exr .hdr .jxl .jp2 .jpx
+
+IMAGE (VECTOR)
+.svg .svgz .ai .eps .cdr .wmf .emf
+
+IMAGE (RAW / CAMERA)
+.raw .cr2 .cr3 .nef .arw .dng .orf .rw2 .raf .srw .pef .x3f
+
+IMAGE (LAYERED / EDITOR NATIVE)
+.psd .psb .xcf .kra .clip .procreate .sketch .fig .xd
+
+AUDIO
+.mp3 .wav .aac .flac .ogg .oga .m4a .wma .aiff .aif .alac .opus .amr
+.ape .au .ra .mid .midi .caf
+
+VIDEO
+.mp4 .m4v .mov .avi .mkv .webm .flv .wmv .mpeg .mpg .mpe .3gp .3g2
+.ogv .vob .ts .mts .m2ts .rm .rmvb .asf
+
+DOCUMENT (TEXT / WORD PROCESSING)
+.doc .docx .odt .rtf .txt .tex .wpd .pages .wps .abw .md .markdown
+
+DOCUMENT (PORTABLE / PRINT-READY)
+.pdf .xps .oxps .ps
+
+SPREADSHEET
+.xls .xlsx .xlsm .ods .csv .tsv .numbers .gsheet .dif
+
+PRESENTATION
+.ppt .pptx .pps .ppsx .odp .key .gslides
+
+ARCHIVE / COMPRESSED
+.zip .rar .7z .tar .gz .tgz .bz2 .xz .lz .lzma .z .cab .arj .ace .zst
+
+DISK IMAGE
+.iso .img .dmg .vhd .vhdx .vmdk .toast .bin .cue .nrg
+
+EXECUTABLE / INSTALLER
+.exe .app .msi .deb .rpm .apk .ipa .appimage .dmg .pkg .run .bat .sh
+.command .com
+
+CODE / SOURCE
+.py .js .jsx .ts .tsx .java .c .h .cpp .hpp .cs .swift .go .rs .rb
+.php .kt .kts .m .mm .scala .lua .pl .r .dart .sql .asm .vb .groovy
+
+MARKUP / WEB
+.html .htm .xhtml .xml .css .scss .sass .less .json .jsonc .yaml .yml
+.toml .graphql .wasm
+
+CONFIG / SYSTEM
+.ini .cfg .conf .env .plist .properties .reg .service .gitignore
+.editorconfig .lock
+
+FONT
+.ttf .otf .woff .woff2 .eot .fon .fnt .pfb .pfm
+
+DATABASE
+.db .sqlite .sqlite3 .mdb .accdb .dbf .frm .myd .ndf .bak .sql
+
+3D MODEL / CAD
+.obj .fbx .stl .gltf .glb .blend .dae .3ds .dwg .dxf .skp .step .stp
+.iges .igs .usdz
+
+EBOOK
+.epub .mobi .azw .azw3 .fb2 .lit .djvu .cbz .cbr
+
+EMAIL / MESSAGING
+.eml .msg .mbox .pst .ost .vcf .ics
+
+CERTIFICATE / SECURITY / CRYPTO
+.pem .crt .cer .key .pfx .p12 .csr .der .gpg .asc .jks .keystore
+
+SUBTITLE / CAPTION
+.srt .vtt .ass .ssa .sub .sbv
+
+VIRTUAL MACHINE / CONTAINER
+.ova .ovf .qcow2 .vdi .dockerfile .containerfile
+
+TORRENT / NETWORK
+.torrent .nzb .m3u .m3u8 .pls .xspf
+
+CLIPBOARD-NATIVE (NOT FILE EXTENSIONS — PASTEBOARD UTIs)
+public.utf8-plain-text   → plain text
+public.rtf / com.apple.flat-rtfd → rich text
+public.html              → web/HTML fragment
+public.url               → link
+public.file-url          → file reference
+com.apple.cocoa.pasteboard.color → color
+public.image             → image (UTType conformance, any raster format)
+com.adobe.pdf            → PDF
+
+====================================================
+Note: extensions can be reused across categories by different
+applications (e.g. .cab is also seen as a font container on some
+platforms; .bin can be a disk image or raw binary depending on
+context) — for automated classification, prefer content-based
+detection (UTType conformance / magic-byte sniffing) over relying
+on the extension string alone, especially for security-sensitive
+paths.
