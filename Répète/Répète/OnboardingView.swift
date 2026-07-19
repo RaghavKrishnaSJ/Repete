@@ -19,8 +19,8 @@ struct OnboardingView: View {
     
     @State private var authSession: ASWebAuthenticationSession?
     
-    private let clientID = "707462806027-hde6s08qqd85aojfadnnuv860a7a3ds1.apps.googleusercontent.com"
-    private let reversedClientID = "com.googleusercontent.apps.707462806027-hde6s08qqd85aojfadnnuv860a7a3ds1"
+    private let clientID = "707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v.apps.googleusercontent.com"
+    private let reversedClientID = "com.googleusercontent.apps.707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v"
     
     private var mnemonicPhrase: String {
         return EncryptionKeyManager.shared.getMnemonic() ?? "Error generating phrase"

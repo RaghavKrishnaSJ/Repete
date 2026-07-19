@@ -391,8 +391,8 @@ struct SettingsView: View {
     
     // MARK: - Google Drive OAuth Flow
     private func startGoogleOAuthFlow() {
-        let clientID = "707462806027-hde6s08qqd85aojfadnnuv860a7a3ds1.apps.googleusercontent.com"
-        let reversedClientID = "com.googleusercontent.apps.707462806027-hde6s08qqd85aojfadnnuv860a7a3ds1"
+        let clientID = "707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v.apps.googleusercontent.com"
+        let reversedClientID = "com.googleusercontent.apps.707462806027-squdbvr9f942pvsco3c8p9lbseftnj5v"
         let scope = "https://www.googleapis.com/auth/drive.appdata"
         let authURLString = "https://accounts.google.com/o/oauth2/v2/auth?response_type=token&client_id=\(clientID)&redirect_uri=\(reversedClientID):/oauth2redirect&scope=\(scope)"
         
