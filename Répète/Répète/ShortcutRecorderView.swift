@@ -24,8 +24,9 @@ struct ShortcutRecorderView: View {
                 }
             }) {
                 Text(isRecording ? "Press Keys..." : (draftShortcut?.displayString ?? shortcut.displayString))
-                    .font(.system(size: 12, design: .monospaced))
-                    .foregroundColor(isRecording ? DesignTokens.accentCrimson : (draftShortcut != nil ? DesignTokens.accentEmerald : DesignTokens.accentTeal))
+                    .font(.system(size: 13, weight: .medium, design: .monospaced))
+                    .foregroundColor(isRecording ? DesignTokens.accentCrimson : (draftShortcut != nil ? DesignTokens.accentEmerald : DesignTokens.textSecondary))
+                    .tracking(2.0)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(isRecording ? DesignTokens.accentCrimson.opacity(0.12) : DesignTokens.inputBackground)
